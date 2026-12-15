@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Proyek — Ilham Fadilah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F1E7;
+    --ink:#000000;
+    --red:#FF3300;
+    --yellow:#FFE500;
+    --blue:#0044FF;
+    --border-w:3px;
+    --shadow-off:8px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:16px;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Archivo Black', sans-serif;
+    line-height:1.02;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--red);color:var(--paper);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important;}
+  }
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:var(--paper);
+    border-bottom:var(--border-w) solid var(--ink);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;max-width:1120px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Archivo Black', sans-serif;
+    font-size:1.3rem;
+    display:flex;align-items:center;gap:10px;
+    text-decoration:none;
+  }
+  .logo span{
+    background:var(--ink);color:var(--paper);
+    padding:3px 8px;
+    transform:rotate(-3deg);
+    display:inline-block;
+  }
+  .back-link{
+    display:flex;align-items:center;gap:8px;
+    text-decoration:none;font-weight:700;font-size:0.95rem;
+    border:var(--border-w) solid var(--ink);
+    padding:8px 16px;
+    box-shadow:5px 5px 0 var(--ink);
+    transition:transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .back-link:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);}
+
+  /* ---------- project switcher tabs ---------- */
+  .switcher{
+    border-bottom:var(--border-w) solid var(--ink);
+    background:var(--paper);
+    overflow-x:auto;
+  }
+  .switcher-inner{
+    max-width:1120px;margin:0 auto;padding:0 28px;
+    display:flex;
+  }
+  .switcher a{
+    text-decoration:none;font-weight:700;font-size:0.85rem;
+    padding:14px 20px;white-space:nowrap;
+    border-right:2px solid var(--ink);
+  }
+  .switcher a:last-child{border-right:none;}
+  .switcher a.active{background:var(--ink);color:var(--paper);}
+  .switcher a:hover:not(.active){background:var(--yellow);}
+
+  /* ---------- case study block ---------- */
+  .case{
+    padding:72px 0;
+    border-bottom:var(--border-w) solid var(--ink);
+    scroll-margin-top:110px;
+  }
+  .case:target{animation:flash 0.6s ease;}
+  @keyframes flash{
+    0%{background:var(--yellow);}
+    100%{background:transparent;}
+  }
+
+  .case-head{
+    display:grid;grid-template-columns:1.3fr 1fr;gap:40px;
+    align-items:end;margin-bottom:48px;
+  }
+  .case-index{
+    font-family:'Archivo Black', sans-serif;
+    color:var(--red);font-size:1rem;margin-bottom:10px;
+  }
+  .case-head h2{font-size:clamp(2rem,5vw,3.4rem);}
+  .case-tagline{margin-top:14px;max-width:52ch;font-size:1.05rem;}
+
+  .case-meta{
+    border:var(--border-w) solid var(--ink);
+    padding:22px;
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  }
+  .case-meta div span{
+    display:block;font-size:0.75rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.04em;
+    margin-bottom:4px;color:var(--red);
+  }
+  .case-meta div p{font-weight:600;}
+
+  .case-hero-img{
+    aspect-ratio:16/7;
+    background:
+      repeating-linear-gradient(135deg, var(--ink) 0 2px, transparent 2px 16px),
+      var(--yellow);
+    border:var(--border-w) solid var(--ink);
+    box-shadow:var(--shadow-off) var(--shadow-off) 0 var(--ink);
+    margin-bottom:52px;
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    text-align:center;
+  }
+  .case-hero-img span{
+    background:var(--ink);color:var(--paper);
+    padding:10px 18px;font-size:0.85rem;font-weight:700;
+    border:2px solid var(--paper);
+  }
+
+  .case-body{
+    display:grid;grid-template-columns:1fr 1fr;gap:48px;
+    margin-bottom:52px;
+  }
+  .case-body h3{font-size:1.3rem;margin-bottom:14px;}
+  .case-body p{margin-bottom:14px;max-width:56ch;}
+  .case-body ul{margin-left:20px;margin-bottom:14px;}
+  .case-body li{margin-bottom:8px;}
+
+  .stack-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:52px;}
+  .stack-row span{
+    border:2px solid var(--ink);padding:6px 14px;
+    font-size:0.8rem;font-weight:600;
+    box-shadow:3px 3px 0 var(--ink);
+  }
+
+  .results-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .result-card{
+    background:var(--ink);color:var(--paper);
+    border:var(--border-w) solid var(--ink);
+    padding:24px;
+  }
+  .result-card b{
+    font-family:'Archivo Black', sans-serif;
+    font-size:2.2rem;display:block;color:var(--yellow);
+    margin-bottom:6px;
+  }
+  .result-card span{font-size:0.85rem;}
+
+  /* ---------- footer nav between projects ---------- */
+  .case-footer-nav{
+    display:flex;justify-content:space-between;
+    padding-top:36px;
+  }
+  .case-footer-nav a{
+    text-decoration:none;font-weight:700;
+    border:var(--border-w) solid var(--ink);
+    padding:12px 20px;
+    box-shadow:5px 5px 0 var(--ink);
+    transition:transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .case-footer-nav a:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);}
+
+  /* ---------- final CTA ---------- */
+  .final-cta{
+    padding:80px 0;text-align:left;
+  }
+  .contact-box{
+    background:var(--ink);color:var(--paper);
+    border:var(--border-w) solid var(--ink);
+    padding:56px 40px;
+    display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;
+  }
+  .contact-box h2{color:var(--paper);font-size:clamp(1.8rem,4vw,2.6rem);}
+  .contact-box p{margin-top:16px;max-width:44ch;}
+  .btn{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:700;font-size:0.95rem;
+    padding:14px 26px;
+    border:var(--border-w) solid var(--paper);
+    background:var(--yellow);color:var(--ink);
+    text-decoration:none;
+    box-shadow:6px 6px 0 var(--paper);
+    transition:transform 0.12s ease, box-shadow 0.12s ease;
+    margin-top:26px;
+  }
+  .btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--paper);}
+
+  footer.site-footer{
+    padding:26px 0;overflow:hidden;
+    background:var(--yellow);
+    border-top:var(--border-w) solid var(--ink);
+  }
+  .marquee{
+    display:flex;white-space:nowrap;
+    animation:scroll 18s linear infinite;
+    font-family:'Archivo Black', sans-serif;
+    font-size:1.1rem;
+  }
+  .marquee span{padding:0 24px;}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  @media (max-width:860px){
+    .case-head{grid-template-columns:1fr;}
+    .case-body{grid-template-columns:1fr;}
+    .results-grid{grid-template-columns:1fr;}
+    .contact-box{grid-template-columns:1fr;}
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--blue);outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">I<span>F</span>ADILAH</a>
+    <a href="index.html#projects" class="back-link">← Kembali</a>
+  </div>
+</header>
+
+<nav class="switcher">
+  <div class="switcher-inner">
+    <a href="#syamanahgo" class="tab" data-tab="syamanahgo">01 / syamanahGo</a>
+    <a href="#erp-bengkel" class="tab" data-tab="erp-bengkel">02 / Mini ERP Bengkel</a>
+    <a href="#surat-desa" class="tab" data-tab="surat-desa">03 / Surat Desa</a>
+    <a href="#arsip-hr" class="tab" data-tab="arsip-hr">04 / Arsip Dokumen HR</a>
+  </div>
+</nav>
+
+<!-- ============ PROJECT 1 ============ -->
+<section class="case" id="syamanahgo">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="case-index">Studi Kasus 01</div>
+        <h2>syamanahGo (SFA &amp; Live Tracking)</h2>
+        <p class="case-tagline">Aplikasi web Sales Force Automation dan pelacakan armada real-time berbasis GPS untuk operasional lapangan CV. Sugih Maju Berkah (Syamanah).</p>
+      </div>
+      <div class="case-meta">
+        <div><span>Peran</span><p>Full-Stack Developer (Magang)</p></div>
+        <div><span>Periode</span><p>Sep 2026 — Sekarang</p></div>
+        <div><span>Instansi</span><p>CV. Sugih Maju Berkah</p></div>
+        <div><span>Deployment</span><p>Production (Ubuntu VPS)</p></div>
+      </div>
+    </div>
+
+    <div class="case-hero-img"><span>Preview / tangkapan layar aplikasi belum tersedia</span></div>
+
+    <div class="case-body">
+      <div>
+        <h3>Masalah</h3>
+        <p>Pencatatan laporan kunjungan sales serta perjalanan pengiriman driver masih dilakukan secara manual, sehingga menyulitkan Supervisor dan General Affairs (GA) memantau pergerakan tim lapangan secara real-time.</p>
+        <p>Data prospek dan follow-up pelanggan juga belum terpusat, membuat evaluasi aktivitas harian lintas divisi memakan waktu.</p>
+      </div>
+      <div>
+        <h3>Solusi</h3>
+        <p>Saya membangun aplikasi web terpusat menggunakan Laravel, Vue.js, dan Inertia.js yang dilengkapi peta pemantauan GPS langsung (Leaflet) dan kontrol akses berbasis peran.</p>
+        <ul>
+          <li>Live GPS tracking rute dan posisi armada dengan pembaruan berkala</li>
+          <li>Manajemen data prospek, laporan kunjungan, dan riwayat follow-up pelanggan</li>
+          <li>Manajemen hak akses 4 tingkat peran (Sales, Driver, Supervisor, dan General Affairs)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack-row">
+      <span>Laravel</span><span>Vue.js</span><span>Inertia.js</span><span>Tailwind CSS</span><span>Leaflet GPS</span><span>Ubuntu VPS</span>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-card"><b>10</b><span>Pengguna aktif operasional harian</span></div>
+      <div class="result-card"><b>4 divisi</b><span>Sales, Driver, Supervisor &amp; GA</span></div>
+      <div class="result-card"><b>8 personel</b><span>Terintegrasi pelaporan digital</span></div>
+    </div>
+
+    <div class="case-footer-nav">
+      <span></span>
+      <a href="#erp-bengkel">Proyek berikutnya →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT 2 ============ -->
+<section class="case" id="erp-bengkel">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="case-index">Studi Kasus 02</div>
+        <h2>Mini ERP &amp; Prediksi Stok Bengkel</h2>
+        <p class="case-tagline">Sistem manajemen operasional bengkel otomotif 5 modul yang terintegrasi dengan model machine learning untuk memprediksi stok suku cadang menipis.</p>
+      </div>
+      <div class="case-meta">
+        <div><span>Peran</span><p>Ketua Tim &amp; Lead Developer</p></div>
+        <div><span>Periode</span><p>Jan 2026 — Jun 2026</p></div>
+        <div><span>Tim</span><p>3 orang (Proyek LP3I)</p></div>
+        <div><span>Mitra Studi</span><p>Bengkel Yan Jaya Motor</p></div>
+      </div>
+    </div>
+
+    <div class="case-hero-img"><span>Preview / tangkapan layar aplikasi belum tersedia</span></div>
+
+    <div class="case-body">
+      <div>
+        <h3>Masalah</h3>
+        <p>Pencatatan transaksi penjualan, pembelian suku cadang, dan penyusunan laporan keuangan bengkel masih dilakukan secara terpisah dan manual.</p>
+        <p>Pemilik bengkel juga sering kesulitan memperkirakan kapan stok fast-moving akan habis, sehingga berisiko kehabisan suku cadang saat permintaan meningkat.</p>
+      </div>
+      <div>
+        <h3>Solusi</h3>
+        <p>Saya memimpin tim 3 orang merancang arsitektur aplikasi web di Laravel 12 dan PostgreSQL yang terhubung dengan layanan API Python untuk analitik prediktif stok.</p>
+        <ul>
+          <li>5 modul terintegrasi: inventaris, penjualan, pembelian, laporan keuangan, dan prediksi stok</li>
+          <li>Model Scikit-learn yang dilatih dari riwayat penjualan untuk memprediksi kebutuhan restock</li>
+          <li>Otomasi rekapitulasi dan ekspor laporan keuangan periodik</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack-row">
+      <span>Laravel 12</span><span>PHP</span><span>PostgreSQL</span><span>Python</span><span>FastAPI</span><span>Scikit-learn</span>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-card"><b>5 modul</b><span>Terintegrasi dalam satu sistem</span></div>
+      <div class="result-card"><b>ML API</b><span>Prediksi stok berbasis riwayat transaksi</span></div>
+      <div class="result-card"><b>Otomatis</b><span>Kalkulasi &amp; ekspor laporan keuangan</span></div>
+    </div>
+
+    <div class="case-footer-nav">
+      <a href="#syamanahgo">← Proyek sebelumnya</a>
+      <a href="#surat-desa">Proyek berikutnya →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT 3 ============ -->
+<section class="case" id="surat-desa">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="case-index">Studi Kasus 03</div>
+        <h2>Layanan Surat Desa Pasirhuni</h2>
+        <p class="case-tagline">Aplikasi web pengajuan dan pemrosesan surat administrasi warga untuk mempercepat pelayanan publik di Desa Pasirhuni, Garut.</p>
+      </div>
+      <div class="case-meta">
+        <div><span>Peran</span><p>Ketua Tim KKN &amp; Web Developer</p></div>
+        <div><span>Periode</span><p>Jul 2026 — Agu 2026</p></div>
+        <div><span>Program</span><p>KKNT Politeknik LP3I Berdampak</p></div>
+        <div><span>Lokasi</span><p>Desa Pasirhuni, Garut</p></div>
+      </div>
+    </div>
+
+    <div class="case-hero-img"><span>Preview / tangkapan layar aplikasi belum tersedia</span></div>
+
+    <div class="case-body">
+      <div>
+        <h3>Masalah</h3>
+        <p>Proses pembuatan surat pengantar dan keterangan warga di kantor desa masih menggunakan format dokumen manual yang diisi ulang satu per satu untuk setiap pemohon.</p>
+        <p>Hal ini memperlambat waktu tunggu warga serta menyulitkan rekapitulasi arsip surat keluar oleh perangkat desa.</p>
+      </div>
+      <div>
+        <h3>Solusi</h3>
+        <p>Saya membangun sistem pelayanan surat berbasis Laravel yang mendigitalkan alur pengajuan warga, verifikasi data, hingga pencetakan otomatis sesuai format resmi desa.</p>
+        <ul>
+          <li>Digitalisasi alur pengajuan dan pemrosesan berbagai jenis surat administrasi warga</li>
+          <li>Penyusunan buku panduan operasional dan sesi pelatihan langsung bagi perangkat desa</li>
+          <li>Pencatatan riwayat dan nomor surat keluar secara otomatis di database</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack-row">
+      <span>Laravel</span><span>PHP</span><span>MySQL</span><span>Bootstrap 5</span><span>Git</span>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-card"><b>Digital</b><span>Migrasi dari berkas formulir manual</span></div>
+      <div class="result-card"><b>Mandiri</b><span>Dioperasikan langsung oleh staf desa</span></div>
+      <div class="result-card"><b>Terstruktur</b><span>Arsip &amp; penomoran surat otomatis</span></div>
+    </div>
+
+    <div class="case-footer-nav">
+      <a href="#erp-bengkel">← Proyek sebelumnya</a>
+      <a href="#arsip-hr">Proyek berikutnya →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECT 4 ============ -->
+<section class="case" id="arsip-hr" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="case-index">Studi Kasus 04</div>
+        <h2>Sistem Pengarsipan Dokumen HR</h2>
+        <p class="case-tagline">Platform digitalisasi dan manajemen arsip dokumen kepegawaian berbasis web untuk kebutuhan operasional HR di CV. Sugih Maju Berkah.</p>
+      </div>
+      <div class="case-meta">
+        <div><span>Peran</span><p>Full-Stack Web Developer</p></div>
+        <div><span>Periode</span><p>Okt 2026 — Sekarang</p></div>
+        <div><span>Instansi</span><p>CV. Sugih Maju Berkah</p></div>
+        <div><span>Kategori</span><p>Sistem Internal &amp; Tugas Akhir</p></div>
+      </div>
+    </div>
+
+    <div class="case-hero-img"><span>Preview / tangkapan layar aplikasi belum tersedia</span></div>
+
+    <div class="case-body">
+      <div>
+        <h3>Masalah</h3>
+        <p>Dokumen administrasi karyawan seperti berkas identitas, kontrak kerja, dan arsip kepegawaian masih tersimpan secara konvensional sehingga membutuhkan waktu lama saat pencarian maupun audit internal.</p>
+      </div>
+      <div>
+        <h3>Solusi</h3>
+        <p>Saya mengembangkan aplikasi pengarsipan dokumen HR berbasis Laravel 12 dengan pengelompokan kategori berkas per karyawan dan pembatasan akses sesuai kewenangan.</p>
+        <ul>
+          <li>Penyimpanan digital terpusat berdasarkan profil karyawan dan kategori dokumen</li>
+          <li>Pencarian dan pemfilteran cepat untuk mempermudah penelusuran berkas HR</li>
+          <li>Kontrol hak akses berbasis peran (RBAC) untuk menjaga kerahasiaan data karyawan</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="stack-row">
+      <span>Laravel 12</span><span>PHP</span><span>MySQL</span><span>Tailwind CSS</span><span>RBAC</span>
+    </div>
+
+    <div class="results-grid">
+      <div class="result-card"><b>Terpusat</b><span>Pengelolaan berkas kepegawaian digital</span></div>
+      <div class="result-card"><b>Cepat</b><span>Pencarian arsip berdasarkan karyawan</span></div>
+      <div class="result-card"><b>Aman</b><span>Pembatasan hak akses dokumen internal</span></div>
+    </div>
+
+    <div class="case-footer-nav">
+      <a href="#surat-desa">← Proyek sebelumnya</a>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Tertarik membangun sesuatu yang serupa?</h2>
+        <p>Setiap proyek di atas dimulai dari kebutuhan operasional yang jelas dan dirancang agar langsung bisa dipakai tim di lapangan. Mari diskusikan kebutuhan sistem Anda.</p>
+        <a href="index.html#contact" class="btn">Hubungi saya</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="marquee">
+    <span>MEMBANGUN SISTEM YANG NYATA DIPAKAI</span>
+    <span>★</span>
+    <span>ILHAM FADILAH</span>
+    <span>★</span>
+    <span>FULL-STACK WEB DEVELOPER</span>
+    <span>★</span>
+    <span>MEMBANGUN SISTEM YANG NYATA DIPAKAI</span>
+    <span>★</span>
+    <span>ILHAM FADILAH</span>
+    <span>★</span>
+    <span>FULL-STACK WEB DEVELOPER</span>
+    <span>★</span>
+  </div>
+</footer>
+
+<script>
+  // highlight active tab in switcher based on scroll position
+  const sections = document.querySelectorAll('.case');
+  const tabs = document.querySelectorAll('.switcher .tab');
+
+  function setActiveTab(){
+    let current = sections[0].id;
+    sections.forEach(sec => {
+      const rect = sec.getBoundingClientRect();
+      if(rect.top <= 140){ current = sec.id; }
+    });
+    tabs.forEach(t => {
+      t.classList.toggle('active', t.dataset.tab === current);
+    });
+  }
+  window.addEventListener('scroll', setActiveTab);
+  setActiveTab();
+</script>
+
+</body>
+</html>
