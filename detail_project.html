@@ -79,6 +79,9 @@
 
   /* ---------- project switcher tabs ---------- */
   .switcher{
+    position:sticky;
+    top:81px;
+    z-index:40;
     border-bottom:var(--border-w) solid var(--ink);
     background:var(--paper);
     overflow-x:auto;
@@ -100,7 +103,7 @@
   .case{
     padding:72px 0;
     border-bottom:var(--border-w) solid var(--ink);
-    scroll-margin-top:110px;
+    scroll-margin-top:133px;
   }
   .case:target{animation:flash 0.6s ease;}
   @keyframes flash{
@@ -515,7 +518,7 @@
     let current = sections[0].id;
     sections.forEach(sec => {
       const rect = sec.getBoundingClientRect();
-      if(rect.top <= 140){ current = sec.id; }
+      if(rect.top <= 180){ current = sec.id; }
     });
     tabs.forEach(t => {
       t.classList.toggle('active', t.dataset.tab === current);
