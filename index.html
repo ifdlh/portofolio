@@ -229,17 +229,32 @@
     display:grid;grid-template-columns:0.9fr 1.4fr;gap:48px;align-items:start;
   }
   .photo-block{
+    position:relative; /* agar label bisa menumpuk di atas foto */
     aspect-ratio:4/5;
-    background:
-      repeating-linear-gradient(45deg, var(--ink) 0 2px, transparent 2px 14px),
-      var(--yellow);
+    background:var(--yellow);
     border:var(--border-w) solid var(--ink);
     box-shadow:var(--shadow-off) var(--shadow-off) 0 var(--ink);
-    display:flex;align-items:flex-end;padding:18px;
+    overflow:hidden; /* memastikan foto tidak keluar dari garis border */
+  }
+  .photo-block img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:45% 50%; /* menggeser fokus langsung ke wajah & badan */
+    transform:scale(1.2); /* memperbesar/zoom agar pas sepinggang */
+    transform-origin:45% 82%; /* titik pusat zoom di badan/wajah */
+    display:block;
   }
   .photo-block span{
-    background:var(--ink);color:var(--paper);
-    padding:6px 10px;font-size:0.8rem;font-weight:600;
+    position:absolute;
+    bottom:18px;
+    left:18px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:6px 10px;
+    font-size:0.8rem;
+    font-weight:600;
+    border:2px solid var(--paper); /* opsional: agar kontras di atas foto */
   }
   .about-text p{margin-bottom:18px;max-width:62ch;}
   .about-text p:first-child{font-size:1.15rem;font-weight:600;}
@@ -422,7 +437,10 @@
 
 <section class="section" id="about">
   <div class="wrap about-grid">
-    <div class="photo-block"><span>Garut — Bandung, ID</span></div>
+    <div class="photo-block">
+      <img src="assets/foto_ilham.jpeg" alt="Ilham Fadilah, Full-Stack Web Developer" width="400" height="500">
+      <span>Ilham Fadilah</span>
+    </div>
     <div class="about-text">
       <p>Saya membangun perangkat lunak untuk menyelesaikan masalah operasional nyata—mulai dari pencatatan lapangan perusahaan manufaktur hingga administrasi pelayanan publik desa.</p>
       <p>Saat ini saya menempuh pendidikan D3 Manajemen Informatika di Politeknik LP3I Bandung (IPK 3,74) sekaligus menjalani magang sebagai Full-Stack Web Developer di CV. Sugih Maju Berkah (Syamanah). Sehari-hari saya mengembangkan sistem Sales Force Automation (SFA) berbasis Laravel dan Vue.js serta sistem pengarsipan dokumen HR.</p>
